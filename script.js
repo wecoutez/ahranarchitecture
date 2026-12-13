@@ -26,6 +26,16 @@
     }
   }
 
+  // Space taken above the reel (masthead + tabs + banner), used by CSS
+  // to cap the reel height so it fits on one screen.
+  function setReelTop() {
+    var r = document.querySelector('.folio.is-active .reel');
+    if (!r) return;
+    var top = r.getBoundingClientRect().top + window.pageYOffset;
+    document.documentElement.style.setProperty('--reel-top', Math.round(top) + 'px');
+  }
+  window.addEventListener('resize', setReelTop);
+
   function playActive() {
     var v = document.querySelector('.folio.is-active .reel__video');
     if (v) forcePlay(v);
@@ -42,6 +52,7 @@
     videos.forEach(function (v) {
       try { v.pause(); } catch (e) {}
     });
+    setReelTop();
     var active = document.querySelector('.folio.is-active .reel__video');
     if (active) {
       try { active.currentTime = 0; } catch (e) {}
@@ -63,6 +74,7 @@
   });
 
   function startup() {
+    setReelTop();
     videos.forEach(function (v) {
       v.muted = true;
       v.setAttribute('muted', '');

@@ -262,6 +262,17 @@ em { font-style: italic; }
   .reel__overlay { font-size: 10px; padding: 14px var(--pad); }
 }
 
+/* Desktop: keep the reel full-width (same edges as the tab bar)
+   but never taller than the space left on screen below the header,
+   so the whole frame is visible without scrolling. */
+@media (min-width: 720px) {
+  .reel {
+    max-height: max(360px, calc(100vh - var(--reel-top, 233px)));
+    max-height: max(360px, calc(100svh - var(--reel-top, 233px)));
+  }
+  .reel__video { object-position: center; }
+}
+
 /* ── Hero subtitle (project nickname / original title) ───── */
 .hero .subtitle {
   font-family: var(--serif);
